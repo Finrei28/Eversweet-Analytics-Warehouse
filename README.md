@@ -39,6 +39,5 @@ This pipeline must be run in strict order:
 
 - `npm run init:schema`: Creates the empty schema structure in Project #2.
 - `npm run sync`: Executes Stage 1 (Populates `raw` tables).
-- `npm run stage`: Executes Stage 2 (Cleans data into `staging`).
-- `npm run analyze`: Executes Stage 3 (Builds star schema facts/dimensions).
+- `npm run transform`: Executes Stage 2 (stage) and 3 (analyze) (Cleans data into `staging` and Builds star schema facts/dimensions).
 - **`npm run full-run`**: Runs the entire pipeline in sequence.
