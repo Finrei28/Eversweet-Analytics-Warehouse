@@ -1,0 +1,26 @@
+{
+  "name": "dessert-analytics-warehouse",
+  "version": "1.0.0",
+  "description": "A modular, multi-stage warehouse built on Supabase/PostgreSQL.",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "echo 'Run npm run full-run for the complete ETL pipeline.'",
+    "init:schema": "ts-node --esm src/util/schemaSetup.ts",
+    "sync": "ts-node --esm src/index.ts",
+    "stage": "ts-node --esm src/transformations/stagingProcessor.ts",
+    "analyze": "ts-node --esm src/transformations/analyticsGenerator.ts",
+    "full-run": "npm run sync && npm run stage && npm run analyze"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.4",
+    "dotenv": "^16.6.1",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/pg": "^8.20.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
