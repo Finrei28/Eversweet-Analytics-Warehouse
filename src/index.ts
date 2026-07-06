@@ -1,13 +1,12 @@
 import { sync } from "./sync"
-import { transform } from "./transform"
+import { transform } from "./transformations" // Import the exported function
 
 async function main() {
-  console.log("🚀 Starting ETL pipeline")
+  console.log("🚀 Starting ELT pipeline")
 
   await sync()
-  await transform()
-
-  console.log("✅ ETL pipeline complete")
+  await transform() // Now calls the function in src/transformations/index.ts
+  console.log("✅ ELT pipeline complete")
 }
 
 main().catch(console.error)

@@ -5,12 +5,11 @@
   "main": "src/index.ts",
   "type": "module",
   "scripts": {
-    "start": "echo 'Run npm run full-run for the complete ETL pipeline.'",
+    "start": "echo 'Run npm run full-run for the complete ELT pipeline.'",
     "init:schema": "ts-node --esm src/util/schemaSetup.ts",
-    "sync": "ts-node --esm src/index.ts",
-    "stage": "ts-node --esm src/transformations/stagingProcessor.ts",
-    "analyze": "ts-node --esm src/transformations/analyticsGenerator.ts",
-    "full-run": "npm run sync && npm run stage && npm run analyze"
+    "sync": "ts-node --esm src/sync/index.ts",
+    "transform": "ts-node --esm src/transformations/index.ts",
+    "full-run": "npm run sync && npm run transform"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.39.4",
